@@ -155,7 +155,7 @@ export const auth = betterAuth({
 
 //TODO: fix husky eslint
 // TODO: change or create password
-// TOOD: email verification
+// TODO: email verification
 // TODO: two factor authentication
 // TODO: nickname auth
 // TODO: profile update including avatar or email
