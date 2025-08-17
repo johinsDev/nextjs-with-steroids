@@ -1,0 +1,5 @@
+# Husky configuration
+# This file ensures Husky works properly with the project
+
+# Enable Git hooks
+hooksPath = .husky

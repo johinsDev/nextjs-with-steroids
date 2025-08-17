@@ -1,0 +1,5 @@
+echo "🔍 Running pre-push checks..."
+bun run format:check
+bun run check-types
+bun run lint
+echo "✅ Pre-push checks completed successfully!"

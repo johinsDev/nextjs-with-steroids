@@ -1,0 +1,70 @@
+/* eslint-disable import/order */
+"use client";
+import { useState } from "react";
+
+import { QueryClientProvider } from "@tanstack/react-query";
+import { httpBatchLink, loggerLink } from "@trpc/client";
+import { createTRPCReact } from "@trpc/react-query";
+import SuperJSON from "superjson";
+
+import { env } from "../env";
+import { makeQueryClient } from "./query-client";
+
+import type { QueryClient } from "@tanstack/react-query";
+import type { AppRouter } from "./routers/_app";
+
+export const trpc = createTRPCReact<AppRouter>();
+let clientQueryClientSingleton: QueryClient;
+function getQueryClient() {
+  if (globalThis.window === undefined) {
+    // Server: always make a new query client
+    return makeQueryClient();
+  }
+  // Browser: use singleton pattern to keep the same query client
+  return (clientQueryClientSingleton ??= makeQueryClient());
+}
+function getUrl() {
+  const base = (() => {
+    if (globalThis.window !== undefined) return "";
+    if (env.NEXT_PUBLIC_NODE_ENV === "production") return "https://your-domain.com";
+    return "http://localhost:3000";
+  })();
+  return `${base}/api/trpc`;
+}
+export function TRPCProvider(
+  props: Readonly<{
+    children: React.ReactNode;
+  }>
+) {
+  // NOTE: Avoid useState when initializing the query client if you don't
+  //       have a suspense boundary between this and the code that may
+  //       suspend because React will throw away the client on the initial
+  //       render if it suspends and there is no boundary
+  const queryClient = getQueryClient();
+  const [trpcClient] = useState(() =>
+    trpc.createClient({
+      links: [
+        loggerLink({
+          enabled: (op) =>
+            env.NEXT_PUBLIC_NODE_ENV === "development" ||
+            (op.direction === "down" && op.result instanceof Error),
+        }),
+        httpBatchLink({
+          transformer: SuperJSON,
+          url: getUrl(),
+          headers: () => {
+            const headers = new Headers();
+            console.log("Setting x-trpc-source: nextjs-react");
+            headers.set("x-trpc-source", "nextjs-react");
+            return headers;
+          },
+        }),
+      ],
+    })
+  );
+  return (
+    <trpc.Provider client={trpcClient} queryClient={queryClient}>
+      <QueryClientProvider client={queryClient}>{props.children}</QueryClientProvider>
+    </trpc.Provider>
+  );
+}

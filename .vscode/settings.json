@@ -1,0 +1,43 @@
+{
+  // B
+  "better-comments.highlightPlainText": true,
+
+  // C
+  "cSpell.language": "en,es",
+
+  // E
+  // Editor
+  "editor.bracketPairColorization.enabled": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "always"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  // ErroLens
+  "errorLens.enabled": true,
+  // Eslint
+  "eslint.format.enable": true,
+
+  // F
+  // Files
+  "files.associations": { "*.css": "tailwindcss" },
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "tailwindCSS.experimental.classRegex": [
+    // add regex to getShadowProps
+    ["tva\\((([^()]*|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["getShadowProps\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
+  ],
+  "editor.wordWrap": "on",
+  "files.eol": "\n",
+  "cSpell.words": [
+    "Cruisebound",
+    "gluestack",
+    "gorhom",
+    "growthbook",
+    "logrocket"
+  ]
+}
