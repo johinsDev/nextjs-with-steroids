@@ -40,6 +40,8 @@
     "UPSTASH_REDIS_REST_URL",
     "UPSTASH_REDIS_REST_TOKEN",
     "NODE_ENV",
-    "DB_LOG"
+    "DB_LOG",
+    "VERCEL_GIT_PULL_REQUEST_ID",
+    "VERCEL_ENV"
   ]
 }
