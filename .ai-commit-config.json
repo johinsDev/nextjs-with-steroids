@@ -34,6 +34,7 @@
       "subjectCase": "lowercase",
       "subjectMaxLength": 72,
       "subjectMinLength": 1,
+      "bodyMaxLength": 100,
       "imperativeMood": true,
       "noPeriodEnd": true
     },
