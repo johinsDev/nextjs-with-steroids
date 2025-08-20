@@ -1,3 +1,4 @@
+import bcrypt from "bcrypt";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
@@ -111,6 +112,14 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: false,
     autoSignIn: true,
+    password: {
+      hash(password) {
+        return bcrypt.hash(password, 10);
+      },
+      verify: async ({ password, hash }) => {
+        return bcrypt.compare(password, hash);
+      },
+    },
     onPasswordReset: async ({ user }, request) => {
       const log = createServerLogger("auth.onPasswordReset", request);
 
@@ -152,14 +161,18 @@ export const auth = betterAuth({
   plugins: [nextCookies(), twoFactor({})],
 });
 
-// TODO: change or create password
 // TODO: email verification
 // TODO: two factor authentication
 // TODO: nickname auth
-// TODO: profile update including avatar or email
+// TODO: profile update including avatar or email, image transformation integration
 // TODO: ci-cd pipeline
 
-// TODO: Notifications service (email, sms, push, webpush, hooks)
+// TODO: Notifications service email
+// TODO sms wrapper
+// TODO wathsapp wrapper
+// TODO push wrapper
+// TODO webpush wrapper
+// TODO hooks
 // TODO ai sdk
 // TODO langchain
 // TODO melisearch
@@ -172,4 +185,4 @@ export const auth = betterAuth({
 // TODO: segment tracking service
 // TODO ab test service
 // TODO sentry integration
-// TODO: password validation leaks, or same as current password
+// TODO: password validation leaks, or same history current password
