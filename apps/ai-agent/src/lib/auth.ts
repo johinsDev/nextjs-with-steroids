@@ -152,7 +152,6 @@ export const auth = betterAuth({
   plugins: [nextCookies(), twoFactor({})],
 });
 
-//TODO: fix husky eslint
 // TODO: change or create password
 // TODO: email verification
 // TODO: two factor authentication
