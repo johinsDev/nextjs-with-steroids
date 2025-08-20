@@ -18,5 +18,7 @@ module.exports = {
         "revert",
       ],
     ],
+    "body-max-line-length": [2, "always", 100],
+    "body-max-length": [2, "always", 500],
   },
 };

@@ -10,7 +10,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { authClient } from "@/lib/auth-client";
@@ -36,7 +35,7 @@ export function ProfileModal() {
           className="flex w-full h-full min-h-96 gap-0"
           onValueChange={(value) => setTab(value as "profile" | "security")}
         >
-          <TabsList className="flex-col gap-1 rounded-none justify-start p-2 text-foreground w-16 md:w-64 bg-transparent md:px-6">
+          <TabsList className="flex-col gap-1 rounded-none justify-start p-2 text-foreground w-16 md:w-64 bg-transparent md:px-6 flex-shrink-0">
             <DialogHeader className="my-8 w-full hidden md:block">
               <DialogTitle>Account</DialogTitle>
               <DialogDescription>Manage your account info.</DialogDescription>
@@ -59,13 +58,11 @@ export function ProfileModal() {
             </TabsTrigger>
           </TabsList>
 
-          <ScrollArea className="grow rounded-lg text-start border bg-white">
-            <div className="px-2 md:px-8 py-10 w-full">
-              <SecurityTab />
+          <div className="grow rounded-l-lg md:rounded-lg text-start border bg-white pt-10">
+            <SecurityTab />
 
-              <ProfileTab />
-            </div>
-          </ScrollArea>
+            <ProfileTab />
+          </div>
         </Tabs>
       </DialogContent>
     </Dialog>

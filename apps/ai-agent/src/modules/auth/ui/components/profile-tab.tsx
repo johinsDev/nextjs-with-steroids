@@ -102,7 +102,7 @@ function AccountLinked({ account, total }: AccountLinkedProps) {
   const name = provider?.name;
 
   return (
-    <div key={account.id} className="flex items-center justify-between w-fit gap-2 w-full">
+    <div key={account.id} className="flex items-center justify-between gap-2 w-full">
       <div className="flex items-start gap-2 flex-col md:flex-row md:items-center">
         <div className="flex items-center gap-2">
           {icon}
@@ -233,7 +233,7 @@ export function ProfileTab() {
   }, [accounts]);
 
   return (
-    <TabsContent value="profile" className="mt-0">
+    <TabsContent value="profile" className="mt-0 px-4 md:px-8">
       <div className="text-xl font-semibold">Profile Details</div>
 
       {/* Profile */}

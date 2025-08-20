@@ -74,60 +74,58 @@ export function DeleteAccount() {
   };
 
   return (
-    <div className="border-t border-border pt-6">
-      <div className="flex md:items-center justify-between flex-col md:flex-row gap-4">
-        <h3 className="text-base font-medium">Account termination</h3>
-        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-          <AlertDialogTrigger asChild>
-            <Button variant="destructive">Delete account</Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(handleDeleteAccount)}>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Delete account</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    This action cannot be undone. This will permanently delete your account and
-                    remove your data from our servers.
-                  </AlertDialogDescription>
+    <div className="flex md:items-center justify-between flex-col md:flex-row gap-4">
+      <h3 className="text-base font-medium">Account termination</h3>
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogTrigger asChild>
+          <Button variant="destructive">Delete account</Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(handleDeleteAccount)}>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete account</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete your account and remove
+                  your data from our servers.
+                </AlertDialogDescription>
 
-                  <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                      <FormItem className="mt-4">
-                        <FormLabel>Password *</FormLabel>
-                        <FormDescription>
-                          Please enter your password to delete your account.
-                        </FormDescription>
-                        <FormControl>
-                          <Input type="password" placeholder="Password" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </AlertDialogHeader>
-                <AlertDialogFooter className="mt-8">
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction
-                    className="bg-destructive hover:bg-destructive/90"
-                    disabled={isPending}
-                    type="submit"
-                  >
-                    {isPending && (
-                      <span className="pointer-events-none me-2 flex-1">
-                        <Loader2Icon className="mr-2 h-5 w-5 animate-spin" />
-                      </span>
-                    )}
-                    Yes, delete my account
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </form>
-            </Form>
-          </AlertDialogContent>
-        </AlertDialog>
-      </div>
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem className="mt-4">
+                      <FormLabel>Password *</FormLabel>
+                      <FormDescription>
+                        Please enter your password to delete your account.
+                      </FormDescription>
+                      <FormControl>
+                        <Input type="password" placeholder="Password" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </AlertDialogHeader>
+              <AlertDialogFooter className="mt-8">
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  className="bg-destructive hover:bg-destructive/90"
+                  disabled={isPending}
+                  type="submit"
+                >
+                  {isPending && (
+                    <span className="pointer-events-none me-2 flex-1">
+                      <Loader2Icon className="mr-2 h-5 w-5 animate-spin" />
+                    </span>
+                  )}
+                  Yes, delete my account
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </form>
+          </Form>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

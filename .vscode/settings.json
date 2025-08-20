@@ -34,8 +34,7 @@
   "editor.wordWrap": "on",
   "files.eol": "\n",
 
-  "git.inputValidation": "always",
-  "git.inputValidationSubjectLength": 72,
+  "gitlens.ai.generateChangelog.customInstructions": "Generate conventional commit messages: <type>(<scope>): <subject> using types: build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test. Subject in sentence-case, max 100 chars header, body lines max 100 chars, body max 500 chars, optional body with blank line, use ! for breaking changes.",
 
   "cSpell.words": [
     "Cruisebound",
