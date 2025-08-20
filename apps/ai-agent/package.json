@@ -20,7 +20,8 @@
     "email:build": "email build --dir src/emails",
     "email:start": "email start --dir src/emails",
     "trigger:dev": "bunx trigger.dev@latest dev",
-    "lint-staged": "lint-staged"
+    "lint-staged": "lint-staged",
+    "validate-env": "node scripts/validate-env.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.864.0",
@@ -59,7 +60,7 @@
     "@radix-ui/react-tooltip": "^1.2.7",
     "@react-email/components": "0.4.0",
     "@remixicon/react": "^4.6.0",
-    "@t3-oss/env-nextjs": "0.9.1",
+    "@t3-oss/env-nextjs": "^0.13.8",
     "@tanstack/react-query": "^5.83.0",
     "@trigger.dev/sdk": "^3.3.17",
     "@trpc/client": "^11.4.3",

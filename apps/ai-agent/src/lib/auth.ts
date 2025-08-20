@@ -12,10 +12,9 @@ import {
   user,
   verification,
 } from "@/db/schema";
+import { env } from "@/env";
 import { passwordResetConfirmationTask } from "@/trigger/password-reset-confirmation-task";
 import { resetPasswordTask } from "@/trigger/reset-password-task";
-
-import { env } from "../env";
 
 import { getLocationFromIP, validateIP } from "./ip";
 import { createServerLogger } from "./logger/server";

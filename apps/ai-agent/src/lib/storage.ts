@@ -5,7 +5,7 @@ import { DriveManager } from "flydrive";
 import { S3Driver } from "flydrive/drivers/s3";
 import { SignedURLOptions } from "flydrive/types";
 
-import { env } from "@/env";
+import { env } from "../env";
 
 type ExtendedSignedURLOptions = SignedURLOptions & {
   command?: "get" | "put" | "delete";

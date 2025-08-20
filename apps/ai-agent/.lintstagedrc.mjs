@@ -24,10 +24,7 @@ export default {
 
     // Prettier and TypeScript need paths relative to the app directory
     if (toolPaths.length > 0) {
-      commands.push(
-        `prettier --write ${toolPaths.join(" ")}`,
-        `tsc --noEmit ${toolPaths.join(" ")}`
-      );
+      commands.push(`prettier --write ${toolPaths.join(" ")}`, `tsc --noEmit`);
     }
 
     return commands;

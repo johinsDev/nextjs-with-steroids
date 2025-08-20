@@ -11,7 +11,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import { Toaster } from "@/components/ui/sonner";
 
-import { env } from "@/env";
+// import { env } from "@/env";
 import { ProfileModalDynamic } from "@/modules/auth/ui/components/profile-modal-dynamic";
 import { TRPCProvider } from "@/trpc/client";
 
@@ -44,7 +44,7 @@ export default function RootLayout({
           <NuqsAdapter>
             <ProfileModalDynamic />
             {children}
-            {env.NEXT_PUBLIC_NODE_ENV === "development" && (
+            {process.env.NEXT_PUBLIC_NODE_ENV === "development" && (
               <ReactQueryDevtools initialIsOpen={false} />
             )}
             <Toaster />
