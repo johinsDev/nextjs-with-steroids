@@ -33,6 +33,20 @@
   ],
   "editor.wordWrap": "on",
   "files.eol": "\n",
+
+  // Git and Commit Message Configuration
+  "git.inputValidation": "always",
+  "git.inputValidationSubjectLength": 72,
+  // "git.inputValidationSubjectLengthLimit": 72,
+  // "git.inputValidationSubjectLengthWarning": 50,
+
+  // // AI Commit Message Generation (GitHub Copilot, etc.)
+  // "github.copilot.chat.enableCommitMessageGeneration": true,
+  // "github.copilot.chat.commitMessageFormat": "conventional",
+
+  // // Conventional Commit Template
+  // "git.inputValidationSubjectFormat": "^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\\(.+\\))?: .{1,72}$",
+
   "cSpell.words": [
     "Cruisebound",
     "gluestack",

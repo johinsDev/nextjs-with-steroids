@@ -1,0 +1,68 @@
+{
+  "conventionalCommits": {
+    "types": [
+      "feat",
+      "fix",
+      "docs",
+      "style",
+      "refactor",
+      "perf",
+      "test",
+      "chore",
+      "ci",
+      "build",
+      "revert"
+    ],
+    "scopes": [
+      "auth",
+      "api",
+      "ui",
+      "database",
+      "email",
+      "logging",
+      "security",
+      "performance",
+      "testing",
+      "deps",
+      "ci",
+      "build",
+      "docs"
+    ],
+    "rules": {
+      "typeCase": "lowercase",
+      "scopeCase": "lowercase",
+      "subjectCase": "lowercase",
+      "subjectMaxLength": 72,
+      "subjectMinLength": 1,
+      "imperativeMood": true,
+      "noPeriodEnd": true
+    },
+    "examples": {
+      "feat": [
+        "feat(auth): add OAuth2 authentication",
+        "feat(ui): implement dark mode toggle",
+        "feat(api): add user profile endpoints"
+      ],
+      "fix": [
+        "fix(auth): resolve login validation issue",
+        "fix(ui): fix button alignment in mobile view",
+        "fix(api): handle null user data gracefully"
+      ],
+      "docs": [
+        "docs(readme): update installation guide",
+        "docs(api): add endpoint documentation",
+        "docs(contributing): add development setup"
+      ],
+      "refactor": [
+        "refactor(auth): simplify authentication logic",
+        "refactor(ui): extract reusable components",
+        "refactor(database): optimize query performance"
+      ]
+    },
+    "prompts": {
+      "system": "You are a Git commit message generator that follows conventional commit format. Always use the format: type(scope): description. Use imperative mood and keep descriptions under 72 characters.",
+      "user": "Generate a conventional commit message for these changes:",
+      "assistant": "Based on the changes, here's a conventional commit message:"
+    }
+  }
+}
