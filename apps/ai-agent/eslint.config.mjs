@@ -12,6 +12,23 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  {
+    ignores: [
+      ".next/**",
+      "dist/**",
+      "build/**",
+      "out/**",
+      "node_modules/**",
+      "coverage/**",
+      ".turbo/**",
+      "**/*.d.ts",
+      "public/**",
+      "*.config.js",
+      "*.config.mjs",
+      "*.config.ts",
+      ".eslintrc.*",
+    ],
+  },
   // All configs using compat
   ...compat.extends(
     "next/core-web-vitals",
@@ -215,6 +232,17 @@ const eslintConfig = [
       "import/newline-after-import": ["error", { count: 1 }],
       "import/no-anonymous-default-export": "warn",
       "import/no-webpack-loader-syntax": "error",
+    },
+  },
+
+  {
+    files: [".linstagedrc.mjs", "*.config.{js,mjs,ts}", ".*.{js,mjs}"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+      parserOptions: {
+        project: null,
+      },
     },
   },
 ];

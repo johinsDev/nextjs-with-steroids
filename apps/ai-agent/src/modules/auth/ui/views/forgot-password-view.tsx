@@ -8,6 +8,7 @@ import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircleIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -23,8 +24,8 @@ import {
 import { Input } from "@/components/ui/input";
 
 import { authClient } from "@/lib/auth-client";
+
 import { trpc } from "@/trpc/client";
-import { toast } from "sonner";
 
 const forgotPasswordSchema = z.object({
   email: z.email(),
@@ -57,9 +58,12 @@ export const ForgotPasswordView = () => {
       });
 
       setIsSubmitted(true);
-    } catch (error: any) {
-      console.log(error);
-      toast.error(error?.message || "Failed to send reset password email. Please try again.");
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to send reset password email. Please try again."
+      );
     }
   };
 
@@ -74,14 +78,14 @@ export const ForgotPasswordView = () => {
                   <CheckCircleIcon className="size-16 text-green-600 mb-4" />
                   <h1 className="text-2xl font-semibold">Check your email</h1>
                   <p className="text-muted-foreground text-balance">
-                    We've sent you a password reset link. Please check your email and click the link
-                    to reset your password.
+                    We&apos;ve sent you a password reset link. Please check your email and click the
+                    link to reset your password.
                   </p>
                 </div>
 
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground mb-4">
-                    Didn't receive the email? Check your spam folder or try again.
+                    Didn&apos;t receive the email? Check your spam folder or try again.
                   </p>
                   <Button
                     variant="outline"
@@ -123,7 +127,7 @@ export const ForgotPasswordView = () => {
                 <div className="flex flex-col items-center text-center">
                   <h1 className="text-2xl font-semibold mb-4">Forgot your password?</h1>
                   <p className="text-muted-foreground text-balance">
-                    Enter your email address and we'll send you a link to reset your password.
+                    Enter your email address and we&apos;ll send you a link to reset your password.
                   </p>
                 </div>
 

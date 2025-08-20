@@ -19,6 +19,9 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "lint-staged": {
+      "dependsOn": ["^lint-staged"]
     }
   },
   "globalEnv": [

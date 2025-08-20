@@ -5,6 +5,7 @@ import { useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, loggerLink } from "@trpc/client";
 import { createTRPCReact } from "@trpc/react-query";
+// eslint-disable-next-line import/no-named-as-default
 import SuperJSON from "superjson";
 
 import { env } from "../env";
