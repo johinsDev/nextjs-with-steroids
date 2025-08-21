@@ -172,15 +172,23 @@ export const auth = betterAuth({
 // TODO wathsapp wrapper
 // TODO push wrapper
 // TODO webpush wrapper
+// TODO stacl channel
 // TODO hooks
 // TODO ai sdk
 // TODO langchain
 // TODO melisearch
 // TODO stripe
 // TODO vector database
+// TODO dockerizar
+// TODO fake email, local storage (all services locally)
+// NEXT intl or localization
+// blog? custom or sanity integration or strapi?
+// sitemap generation, robots.txt
 
 // TODO playwright
 // TODO: storybook
+// TDODO vitest
+// TODO socket io
 
 // TODO: segment tracking service
 // TODO ab test service
